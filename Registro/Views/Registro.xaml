@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Registro.Views.Registro"
+             Title="Registro"
+             BackgroundColor="#EEF2F7">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <!-- LOGO -->
+            <Image Source="logo.png"
+                   HeightRequest="80"
+                   HorizontalOptions="Center"/>
+
+            <!-- TITULOS -->
+            <Label Text="FASE A - GRADO"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#1E3A8A"/>
+
+            <Label Text="Formulario de registro"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="Gray"/>
+
+            <!-- ================= DATOS PERSONALES ================= -->
+            <Frame CornerRadius="15"
+                   Padding="15"
+                   BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Datos Personales"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="#1E3A8A"/>
+
+                    <!-- IDENTIFICACION -->
+                    <Label Text="Identificación" TextColor="Black"/>
+
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="10">
+
+                        <!-- 🔥 PICKER CORREGIDO -->
+                        <Frame Grid.Column="0"
+                               Padding="5"
+                               CornerRadius="10"
+                               BackgroundColor="#F1F5F9">
+
+                            <Picker x:Name="IdTypePicker"
+                                    Title="Tipo"
+                                    SelectedIndex="0"
+                                    TextColor="Black">
+                                <Picker.Items>
+                                    <x:String>CÉDULA</x:String>
+                                    <x:String>PASAPORTE</x:String>
+                                    <x:String>RUC</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Frame>
+
+                        <!-- INPUT -->
+                        <Entry x:Name="IdNumberEntry"
+                               Placeholder="Número"
+                               Keyboard="Numeric"
+                               MaxLength="10"
+                               TextColor="Black"
+                               BackgroundColor="#F1F5F9"
+                               Grid.Column="1"/>
+
+                    </Grid>
+
+                    <!-- APELLIDOS -->
+                    <Label Text="Apellidos" TextColor="Black"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                        <Entry x:Name="ApellidoPaternoEntry"
+                               Placeholder="Paterno"
+                               TextColor="Black"
+                               BackgroundColor="#F1F5F9"/>
+
+                        <Entry x:Name="ApellidoMaternoEntry"
+                               Placeholder="Materno"
+                               TextColor="Black"
+                               BackgroundColor="#F1F5F9"
+                               Grid.Column="1"/>
+
+                    </Grid>
+
+                    <!-- NOMBRES -->
+                    <Label Text="Nombres completos" TextColor="Black"/>
+                    <Entry x:Name="NombresEntry"
+                           Placeholder="Ingrese sus nombres"
+                           TextColor="Black"
+                           BackgroundColor="#F1F5F9"/>
+
+                    <!-- TELEFONO -->
+                    <Label Text="Teléfono" TextColor="Black"/>
+                    <Entry x:Name="TelefonoEntry"
+                           Placeholder="099..."
+                           Keyboard="Telephone"
+                           MaxLength="10"
+                           TextColor="Black"
+                           BackgroundColor="#F1F5F9"/>
+
+                    <!-- CORREO -->
+                    <Label Text="Correo electrónico" TextColor="Black"/>
+                    <Entry x:Name="CorreoEntry"
+                           Placeholder="correo@email.com"
+                           Keyboard="Email"
+                           TextColor="Black"
+                           BackgroundColor="#F1F5F9"/>
+
+                    <Label Text="Confirmar correo" TextColor="Black"/>
+                    <Entry x:Name="ConfirmarCorreoEntry"
+                           Placeholder="Repetir correo"
+                           Keyboard="Email"
+                           TextColor="Black"
+                           BackgroundColor="#F1F5F9"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ================= DATOS ACADEMICOS ================= -->
+            <Frame CornerRadius="15"
+                   Padding="15"
+                   BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Datos Académicos"
+                           FontAttributes="Bold"
+                           FontSize="16"
+                           TextColor="#1E3A8A"/>
+
+                    <Label Text="Carrera" TextColor="Black"/>
+                    <Picker x:Name="CarreraPicker"
+                            Title="Seleccione carrera..."
+                            TextColor="Black"
+                            BackgroundColor="#F1F5F9"/>
+
+                    <Label Text="Modalidad" TextColor="Black"/>
+                    <Picker x:Name="ModalidadPicker"
+                            Title="Seleccione modalidad..."
+                            TextColor="Black"
+                            BackgroundColor="#F1F5F9"/>
+
+                    <Label Text="Campus" TextColor="Black"/>
+                    <Picker x:Name="CampusPicker"
+                            Title="Seleccione campus..."
+                            TextColor="Black"
+                            BackgroundColor="#F1F5F9"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- BOTON -->
+            <Button Text="Confirmar Inscripción"
+                    BackgroundColor="#1E3A8A"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="55"
+                    FontAttributes="Bold"
+                    Clicked="OnEnviarClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
